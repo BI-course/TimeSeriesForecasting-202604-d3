@@ -26,11 +26,11 @@
 
 **Member 3**
 
-| **Details**                                                                                        | **Comment** |
-|:---------------------------------------------------------------------------------------------------|:------------|
-| **Student ID:** | 169179 |
-| **Name:** | Jakin Kipkorir |
-| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** | I implemented the multi-horizon NFLX forecasting comparison, including Naive, Simple Exponential Smoothing, Drift, Ridge Regression and Gradient Boosting. I also worked on walk-forward validation, performance metrics, Diebold–Mariano tests and the portfolio-manager report. I learnt how to evaluate forecasting models across different horizons, compare complex models against simple benchmarks, and interpret statistical tests. |
+| **Details**                                                                                        | **Comment**                                                                                                                   |
+|:---------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------------------------------|
+| **Student ID:** | 169179                                                                                                                        |
+| **Name:** | Jakin Kipkorir                                                                                                                |
+| **What part of the lab did you personally contribute to,** <br>**and what did you learn from it?** | I implemented the multi-horizon NFLX forecasting comparison, including Naive, Simple Exponential Smoothing, Drift, Ridge Regression and Gradient Boosting. I also worked on walk-forward validation, performance metrics, Diebold–Mariano tests and the portfolio-manager report.<br/><br/>For the Advanced Level (Task 1), I implemented and trained an LSTM neural network using 20-day feature windows and 20 selected market and technical indicators. I followed the Notebook 6 protocol by fitting the feature scaler and target scaling parameter on the training portion only, reserving the final 15% of the initial training block for chronological validation, using a fixed random seed (42), and applying early stopping. I recorded the training history, validation results and trained model.<br/><br/>The LSTM achieved a best validation loss of 0.69275, compared with 0.68475 for the zero-return baseline. Therefore, it did not outperform the baseline. The experiment demonstrated the importance of evaluating neural networks against simple benchmarks rather than assuming that a more complex model will produce better forecasts. I also learnt how to use early stopping to limit overfitting and how to interpret validation performance when a model fails to demonstrate predictive improvement. |
 
 **Member 4**
 
@@ -96,19 +96,19 @@ These rules apply to Baseline, Intermediate and Advanced alike. They are the rea
 ## Baseline (Required)
 
 1. **Prepare and understand your data**
-   - Run the data quality report for your stock, and plot a candlestick chart for a period of your choice.
-   - Test the closing price and the log return for stationarity (ADF and KPSS), and state the conclusion.
+  - Run the data quality report for your stock, and plot a candlestick chart for a period of your choice.
+  - Test the closing price and the log return for stationarity (ADF and KPSS), and state the conclusion.
 
 2. **Forecast with multiple predictors**
-   - Build the forecast of the next-day log return using the feature set of Notebook 4 (or an improved one), with **at least one** model from this list: ARMAX, Ridge regression, gradient boosting.
-   - Evaluate it with walk-forward validation, and report RMSE, MAE, the out-of-sample R2 and the directional accuracy **next to the naive forecast**.
+- Build the forecast of the next-day log return using the feature set of Notebook 4 (or an improved one), with **at least one** model from this list: ARMAX, Ridge regression, gradient boosting.
+  - Evaluate it with walk-forward validation, and report RMSE, MAE, the out-of-sample R2 and the directional accuracy **next to the naive forecast**.
 
 3. **Produce the 63-day forecast**
-   - Produce a forecast of the closing price for the next 63 business days, **with a lower and an upper bound**.
-   - Save it as `./data/forecast_basic.csv` (columns: `date`, `forecast`, `lower`, `upper`).
+- Produce a forecast of the closing price for the next 63 business days, **with a lower and an upper bound**.
+  - Save it as `./data/forecast_basic.csv` (columns: `date`, `forecast`, `lower`, `upper`).
 
 4. **Power BI**
-   - Import the CSV file and create a line chart that shows the last year of actual closing prices, the forecast, and the range.
+- Import the CSV file and create a line chart that shows the last year of actual closing prices, the forecast, and the range.
 
 5. **A short written verdict** (about half a page, in this file or in a separate file) that a portfolio manager could understand: does your model beat the naive forecast, how do you know, and how much should the client trust the 63-day forecast?
 
@@ -119,21 +119,21 @@ These rules apply to Baseline, Intermediate and Advanced alike. They are the rea
 Everything in Baseline, and:
 
 1. **Compare at least three forecasts**
-   - The naive forecast, one classical model (ARIMA, ARMAX or exponential smoothing), and one machine learning model (Ridge or gradient boosting) with many predictors.
-   - Use the Diebold-Mariano test for each model against the naive forecast.
+  - The naive forecast, one classical model (ARIMA, ARMAX or exponential smoothing), and one machine learning model (Ridge or gradient boosting) with many predictors.
+  - Use the Diebold-Mariano test for each model against the naive forecast.
 
 2. **Feature ablation**
-   - Run a feature group ablation (Notebook 4, Step 8) and explain, in your own words, which group of predictors helps and which does not. Remember that a very small R2 difference is not a finding.
+- Run a feature group ablation (Notebook 4, Step 8) and explain, in your own words, which group of predictors helps and which does not. Remember that a very small R2 difference is not a finding.
 
 3. **Prediction intervals**
-   - Estimate a 10% to 90% range with quantile regression, and report the **coverage** (the share of actual outcomes inside the range). Comment on whether the model is overconfident.
+- Estimate a 10% to 90% range with quantile regression, and report the **coverage** (the share of actual outcomes inside the range). Comment on whether the model is overconfident.
 
 4. **Multi-horizon results**
-   - Report the skill of your model at horizons of 1, 5, 21 and 63 days (Notebook 7), and explain why it changes with the horizon.
+- Report the skill of your model at horizons of 1, 5, 21 and 63 days (Notebook 7), and explain why it changes with the horizon.
 
 5. **Save and visualise**
-   - Save all the forecasts in one CSV file, with a separate column for each method (`./data/forecast_intermediate.csv`).
-   - Create a Power BI dashboard with a line chart comparing the methods, a table of the forecast values, and a card or table that shows the error metrics of each method.
+- Save all the forecasts in one CSV file, with a separate column for each method (`./data/forecast_intermediate.csv`).
+  - Create a Power BI dashboard with a line chart comparing the methods, a table of the forecast values, and a card or table that shows the error metrics of each method.
 
 ---
 
@@ -142,22 +142,22 @@ Everything in Baseline, and:
 Everything in Intermediate, and:
 
 1. **A neural network**
-   - Train at least one recurrent or convolutional network (LSTM, GRU or CNN) on windows of your features, using the protocol of Notebook 6: scalers fitted on the training block only, a validation share taken from the **end** of the training block, early stopping, and a fixed random seed.
-   - Report the **zero-forecast baseline** loss next to your validation loss, so that a reader can see whether the network learned anything.
+  - Train at least one recurrent or convolutional network (LSTM, GRU or CNN) on windows of your features, using the protocol of Notebook 6: scalers fitted on the training block only, a validation share taken from the **end** of the training block, early stopping, and a fixed random seed.
+  - Report the **zero-forecast baseline** loss next to your validation loss, so that a reader can see whether the network learned anything.
 
 2. **Tuning and stability**
-   - Tune at least two hyperparameters (for example the window length, the number of units, or the dropout rate) using the validation data **only**, and show the results in a table.
-   - Train with at least three different seeds and report the spread of the results. Explain what the spread tells you.
+- Tune at least two hyperparameters (for example the window length, the number of units, or the dropout rate) using the validation data **only**, and show the results in a table.
+  - Train with at least three different seeds and report the spread of the results. Explain what the spread tells you.
 
 3. **Save and visualise**
-   - Save all the forecasts, with a column for each model and each neural network configuration, in a single CSV file (`./data/forecast_advanced.csv`).
-   - Create a Power BI dashboard with comparative charts for all the models, a summary table, and a visual that highlights differences between models (for example error metrics, or the cumulative back-test curves).
+- Save all the forecasts, with a column for each model and each neural network configuration, in a single CSV file (`./data/forecast_advanced.csv`).
+  - Create a Power BI dashboard with comparative charts for all the models, a summary table, and a visual that highlights differences between models (for example error metrics, or the cumulative back-test curves).
 
 4. **A back-test with costs**
-   - Run the long/short experiment of Notebook 4 (Step 11) for your best model, with transaction costs of 0, 5 and 10 basis points, and compare it with buy and hold. Explain why the result is not a trading recommendation.
+- Run the long/short experiment of Notebook 4 (Step 11) for your best model, with transaction costs of 0, 5 and 10 basis points, and compare it with buy and hold. Explain why the result is not a trading recommendation.
 
 5. **Use of an NVIDIA GPU (optional)**
-   - If you have access to an NVIDIA GPU, explain what is needed to use it for training (see the note in Notebook 6), and document the effect on training time and on the results.
+- If you have access to an NVIDIA GPU, explain what is needed to use it for training (see the note in Notebook 6), and document the effect on training time and on the results.
 
 ---
 

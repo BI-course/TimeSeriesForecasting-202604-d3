@@ -1,0 +1,20 @@
+{
+    "task": "Advanced Task 1 - Neural Network",
+    "ticker": "NFLX",
+    "architecture": "LSTM",
+    "seed": 42,
+    "window": 20,
+    "features": 20,
+    "units": 32,
+    "parameters": 7329,
+    "fit_observations": 850,
+    "validation_observations": 150,
+    "training_windows": 831,
+    "validation_windows": 150,
+    "epochs_run": 10,
+    "best_epoch": 2,
+    "zero_validation_loss": 0.6847493648529053,
+    "best_lstm_validation_loss": 0.6927546858787537,
+    "relative_improvement_pct": -1.1690877621431728,
+    "outperforms_zero_baseline": false
+}

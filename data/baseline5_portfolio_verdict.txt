@@ -1,0 +1,7 @@
+PORTFOLIO MANAGER VERDICT – NFLX
+
+On the held-out historical test period, ARIMA(1,1,0) did not beat the naive random-walk benchmark. Its MAE was $1.36 versus $1.35, and its RMSE was $1.96 versus $1.96. The naive forecast was more accurate on this test.
+
+The 63-business-day forecast should be treated as an indicative scenario, not a precise price target. Its 95% prediction interval widens from $6.78 at the start to $57.64 at the end, showing that uncertainty accumulates with the forecast horizon. The final interval is about 86.5% of the final point forecast. These bounds rely on the ARIMA model's assumptions and cannot fully anticipate unexpected company news, earnings surprises, market shocks or structural changes.
+
+A portfolio manager should place limited confidence in the exact 63-day price path and use it as one input for scenario analysis and risk planning, alongside other market and company information. The historical comparison tests one-step-ahead predictions; it does not directly prove the accuracy of the full 63-day forecast.

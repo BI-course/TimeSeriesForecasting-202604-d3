@@ -61,7 +61,7 @@ def make_windows(features, target, window):
 
 # ---------------------------------------------------------------------------
 # Model builders. Every builder returns a compiled Keras model that takes a
-# window of shape (timesteps, features) and outputs ONE number: the predicted
+# window of shape (timesteps, features) and Advanced Level ONE number: the predicted
 # (standardised) return for the next day.
 # ---------------------------------------------------------------------------
 def _compile(model, learning_rate):

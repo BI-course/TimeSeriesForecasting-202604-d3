@@ -411,7 +411,7 @@ for horizon in HORIZONS:
 
 
 # ---------------------------------------------------------
-# Save and validate outputs
+# Save and validate Advanced Level
 # ---------------------------------------------------------
 
 predictions_df = pd.concat(all_predictions, ignore_index=True)

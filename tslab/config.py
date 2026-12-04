@@ -12,7 +12,7 @@ from pathlib import Path
 # notebook happens to be launched from.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
-OUTPUT_DIR = PROJECT_ROOT / "outputs"
+OUTPUT_DIR = PROJECT_ROOT / "Advanced Level"
 
 TARGET_TICKER = "NFLX"
 # TARGET_TICKER = "NVDA"

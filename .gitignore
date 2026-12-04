@@ -36,7 +36,7 @@ MANIFEST
 pip-log.txt
 pip-delete-this-directory.txt
 
-# Unit test / coverage reports
+# Unit test / coverage intermediate_4_Multi-horizon results_Reports
 htmlcov/
 .tox/
 .nox/
@@ -196,9 +196,9 @@ cython_debug/
 /roughwork
 /.idea
 .venv*
-# Lab outputs created when you run the notebooks
-outputs/*
-!outputs/.gitkeep
+# Lab Advanced Level created when you run the notebooks
+Advanced Level/*
+!Advanced Level/.gitkeep
 
 v1/
 v2/
